@@ -1,16 +1,13 @@
 import allure
 from pages.base_page import BasePage
 from locators.order_page_locators import OrderPageLocators
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 
 class OrderPage(BasePage):
 
     @allure.step("Выбрать станцию")
     def choose_station(self, station_name):
         self.print_text(OrderPageLocators.station, station_name)
-        self.waiting_for_element_visible(OrderPageLocators.station_list)
-        stations = self.driver.find_elements(*OrderPageLocators.station_list)
+        stations = self.find_elements(OrderPageLocators.station_list)
         stations[0].click()
 
     @allure.step("Выбрать срок аренды")
@@ -59,6 +56,4 @@ class OrderPage(BasePage):
 
     @allure.step("Получить текст сообщения об успешном заказе")
     def get_success_message(self):
-        wait = WebDriverWait(self.driver, 10)  # создаём wait локально
-        el = wait.until(EC.visibility_of_element_located(OrderPageLocators.success))
-        return el.text
+        return self.text_of_element(OrderPageLocators.success)

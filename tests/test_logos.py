@@ -1,7 +1,5 @@
 import allure
 from pages.main_page import MainPage
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 
 class TestNavigation:
     @allure.title("Нажатие на лого Самокат возвращает на главную страницу")
@@ -10,7 +8,7 @@ class TestNavigation:
         main_page.open_main_page()
         main_page.click_on_top_order_button()
         main_page.click_on_scooter_logo()
-        WebDriverWait(driver, 10).until(EC.url_contains("qa-scooter.praktikum-services.ru"))
+        main_page.waiting_for_page_loading()
         assert main_page.check_main_page_opened()
 
     @allure.title("Нажатие на лого Яндекса открывает новую вкладку с сайтом Дзена")

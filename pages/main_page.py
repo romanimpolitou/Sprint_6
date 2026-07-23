@@ -3,6 +3,7 @@ from pages.base_page import BasePage
 from locators.main_page_locators import MainPageLocators
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
+from constants import Url
 
 class MainPage(BasePage):
 
@@ -41,12 +42,12 @@ class MainPage(BasePage):
 
     @allure.step("Проверить, что главная страница открыта")
     def check_main_page_opened(self):
-        return self.get_current_url() == 'https://qa-scooter.praktikum-services.ru/'
+        return self.get_current_url() == Url.MAIN_PAGE_URL
 
     @allure.step("Переключиться на вкладку с сайтом Дзен")
     def switch_to_dzen_tab(self):
         self.switch_tab()
-        WebDriverWait(self.driver, 10).until(EC.url_contains("dzen.ru"))
+        WebDriverWait(self.driver, 10).until(EC.url_contains(Url.DZEN_URL))
 
     @allure.step("Закрыть баннер")
     def close_banner(self):
