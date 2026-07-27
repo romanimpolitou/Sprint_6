@@ -1,8 +1,10 @@
 import allure
 import pytest
+
+from data import TestData
 from pages.main_page import MainPage
 from pages.order_page import OrderPage
-from data import TestData
+
 
 class TestOrder:
     @allure.title("Позитивный сценарий заказа")

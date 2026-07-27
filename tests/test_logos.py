@@ -1,5 +1,7 @@
 import allure
+
 from pages.main_page import MainPage
+
 
 class TestNavigation:
     @allure.title("Нажатие на лого Самокат возвращает на главную страницу")

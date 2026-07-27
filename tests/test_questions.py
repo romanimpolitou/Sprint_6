@@ -1,7 +1,9 @@
 import allure
 import pytest
-from pages.main_page import MainPage
+
 from data import TestData
+from pages.main_page import MainPage
+
 
 class TestQuestions:
     @allure.title("Question: {question}")

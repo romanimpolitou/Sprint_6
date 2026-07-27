@@ -1,7 +1,9 @@
 import allure
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
+
 from constants import Url
+
 
 class BasePage:
     def __init__(self, driver):
@@ -63,4 +65,9 @@ class BasePage:
     @allure.step("Перейти в соседнюю вкладку")
     def switch_tab(self):
         self.driver.switch_to.window(self.driver.window_handles[1])
+
+    @allure.step("Дождаться, что URL содержит: {url}")
+    def waiting_for_url_contains(self, url, timeout = 10):
+        wait = WebDriverWait(self.driver, timeout)
+        return wait.until(EC.url_contains(url))
 

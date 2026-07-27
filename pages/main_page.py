@@ -1,9 +1,9 @@
 import allure
-from pages.base_page import BasePage
-from locators.main_page_locators import MainPageLocators
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
+
 from constants import Url
+from locators.main_page_locators import MainPageLocators
+from pages.base_page import BasePage
+
 
 class MainPage(BasePage):
 
@@ -47,7 +47,7 @@ class MainPage(BasePage):
     @allure.step("Переключиться на вкладку с сайтом Дзен")
     def switch_to_dzen_tab(self):
         self.switch_tab()
-        WebDriverWait(self.driver, 10).until(EC.url_contains(Url.DZEN_URL))
+        self.waiting_for_url_contains(Url.DZEN_URL)
 
     @allure.step("Закрыть баннер")
     def close_banner(self):
